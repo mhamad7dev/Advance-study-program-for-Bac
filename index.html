@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bac Tracker | منظم البكالوريا</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#020617">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>Bac Tracker</h1><p id="today-label"></p></div><button id="install-btn" class="ghost">📲 تثبيت</button></header>
+<main>
+<section id="p-today" class="page"></section>
+<section id="p-subjects" class="page" hidden></section>
+<section id="p-plan" class="page" hidden></section>
+<section id="p-cards" class="page" hidden></section>
+<section id="p-more" class="page" hidden></section>
+</main>
+<nav>
+<button data-a="tab" data-v="today">🏠<span>اليوم</span></button>
+<button data-a="tab" data-v="subjects">📚<span>المواد</span></button>
+<button data-a="tab" data-v="plan">🗓️<span>الجدول</span></button>
+<button data-a="tab" data-v="cards">🃏<span>الحفظ</span></button>
+<button data-a="tab" data-v="more">📊<span>المزيد</span></button>
+</nav>
+<input type="file" id="import-file" accept=".json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
