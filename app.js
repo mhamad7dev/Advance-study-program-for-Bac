@@ -20,7 +20,14 @@ const QUOTES = [
   'تعبك هلق فرحتك يوم النتائج.'
 ];
 
-const normTitle = t => String(t || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const normTitle = t => String(t || '')
+  .trim()
+  .replace(/\s+/g, ' ')
+  .replace(/^(ال|أ|إ|آ)/, '')
+  .replace(/[أإآ]/g, 'ا')
+  .replace(/ة$/g, 'ه')
+  .replace(/ى$/g, 'ي')
+  .toLowerCase();
 
 const dateStr = (offset = 0) => {
   const d = new Date();
@@ -83,14 +90,14 @@ function streak() {
 // إرجاع كل المواد بدون تكرار (دمج مواد الأدبي الأساسية مع مواد المستخدم)
 function uniqueCalcSubjects() {
   const map = new Map();
-  for (const title of PRESET) {
-    map.set(normTitle(title), { key: normTitle(title), title });
-  }
-  for (const s of subjects) {
-    const key = normTitle(s.title);
-    if (!key) continue;
-    if (!map.has(key)) map.set(key, { key, title: s.title.trim() });
-  }
+  const add = title => {
+    const clean = String(title || '').trim();
+    const key = normTitle(clean);
+    if (!key) return;
+    if (!map.has(key)) map.set(key, { key, title: clean });
+  };
+  PRESET.forEach(add);
+  subjects.forEach(s => add(s.title));
   return [...map.values()];
 }
 
