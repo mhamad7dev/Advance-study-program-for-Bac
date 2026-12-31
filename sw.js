@@ -1,5 +1,5 @@
-const CACHE = 'bac-tracker-v7';
-const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'bac-tracker-v9';
+const ASSETS = ['./', './index.html', './style.css', './app.js', './premium.css', './premium.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('bac-tracker') && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())
