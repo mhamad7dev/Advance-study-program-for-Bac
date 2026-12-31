@@ -114,8 +114,8 @@ function syncNavPill() {
   }
   const navRect = nav.getBoundingClientRect();
   const btnRect = active.getBoundingClientRect();
-  pill.style.width = `${btnRect.width}px`;
-  pill.style.transform = `translateX(${btnRect.left - navRect.left}px)`;
+pill.style.width = `${btnRect.width}px`;
+pill.style.transform = `translate3d(${btnRect.left - navRect.left}px, 0, 0)`;
 }
 
 const views = {
